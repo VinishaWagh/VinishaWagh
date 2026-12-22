@@ -30,3 +30,13 @@
 </a>
 
 ###
+
+<h2 align="center">🐱 My GitHub Companion</h2>
+
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/VinishaWagh/VinishaWagh/main/assets/mousey.svg"
+    width="800"
+    alt="Mousey growing with my GitHub contributions"
+  />
+</p>
