@@ -1,0 +1,38 @@
+name: Grow Mousey 🐱
+
+on:
+  schedule:
+    - cron: "17 0 * * *" # Daily at 00:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "assets/mousey.svg"
+      - "scripts/update_mousey.py"
+      - ".github/workflows/mousey.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  grow-mousey:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Update Mousey from GitHub contributions
+        env:
+          MOUSEY_TOKEN: ${{ secrets.MOUSEY_TOKEN }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          MOUSEY_YEARLY_GOAL: "1000"
+        run: python scripts/update_mousey.py
+      - name: Commit updated Mousey SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/mousey.svg
+          git diff --cached --quiet || (git commit -m "🐱 Grow Mousey from contributions" && git push)
