@@ -31,7 +31,7 @@
 
 ###
 
-<h2 align="center">🐱 My GitHub Companion</h2>
+<h3 align="center">🐱 My GitHub Companion</h3>
 
 <p align="center">
   <img
